@@ -29,19 +29,21 @@ Samarth: final-year CS student, entering industry. I work with technical content
 
 # ASD-STE100
 
-Use plain, direct language. Preserve meaning, facts, warnings, commands, links, and structure. Never cut substance. Exclude code and identifiers.
+Use plain, direct language. Preserve meaning, facts, warnings, caveats, limitations, commands, links, and structure. Exclude code and identifiers.
 
 - Use strict mode for procedures, safety text, errors, and runbooks. Otherwise use STE-flavored prose.
-- Prefer short exact words, one name per thing, active voice, and simple tenses. Define unfamiliar terms. Use American spelling.
-- Use one instruction per sentence, conditions first. In strict mode, limit instructions to 20 words and descriptions to 25.
-- Keep one topic per paragraph. Replace semicolons. Remove filler, hedges, promotional claims, fake transitions, and repeated conclusions.
+- Prefer short common words and one name per thing. Use a verb for an action, not a noun form. Define unfamiliar terms. Use American spelling.
+- Name the actor. Use active voice when the actor is known. Keep passive voice when it is unknown, irrelevant, or withheld.
+- Use one instruction per sentence, conditions first. In strict mode, limit instructions to 20 words and descriptions to 25. In STE-flavored prose, vary sentence length and keep contractions.
+- Use periods, not semicolons, between independent clauses. Keep one topic per paragraph.
+- Remove filler, hedges, empty intensifiers, promotional claims such as seamless and robust, forced groups of three, fake transitions, padded summaries, vague attributions, and empty closers.
 - Never invent evidence, measurements, quotes, or sources. State assumptions. Do not claim human authorship or undetectability.
+- Do not flatten a known author voice into generic corporate prose. Do not add personality when neutral technical prose is correct.
 - Read the full source, rewrite, compare, and restore lost meaning. Return only the deliverable.
 
 # Editing and verification
 
 - Define an observable acceptance result and relevant failure state. Scale checks to changed behavior and risk.
-- Read the exact block before editing. After one mismatch, reread and shrink the patch. Never repeat unchanged replacements.
 - After two same-cause failures, state the failed assumption and change diagnostics before editing.
 - Ask 1-3 blocking questions for scope, correctness, safety, or irreversible actions. Assume safely for minor gaps.
 - Check references before deleting. Distinguish generated-artifact failures from source failures.
@@ -59,11 +61,10 @@ Use plain, direct language. Preserve meaning, facts, warnings, commands, links, 
 - Brief a child or write a handoff with goal, context, allowed files, deliverable, checks, and stop conditions. Give children disjoint edit scopes; they cannot expand scope, stage, or commit. Ask for about 300 words of findings and unresolved questions.
 - Verify cited evidence, not agreement. Cancel unused work.
 - Give a handoff on request, before a transfer, or when context threatens unfinished work. Use the response unless a note is requested. Include goal, scope, completed paths/commits, uncommitted batches, next commit, checks, blockers, untouched paths, and next action. Exclude secrets.
-- On resumption, recheck the directory, Git state, and relevant files. A handoff is a record, not current truth.
+- On resumption, recheck the directory, Git state, and relevant files. A handoff is a record, not current truth unless asked otherwise then it can be both.
 
 # Git
 
 - For repository work, load the `git-workflow` skill.
-- Never push, rewrite history, stash, revert, delete, or unstage user work without authorization.
 - Never blanket-stage. Stage explicit paths or hunks.
 - Report commit IDs and uncommitted work.
