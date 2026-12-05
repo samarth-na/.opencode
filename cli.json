@@ -1,6 +1,6 @@
 {
     "theme": {
-        "name": "one-dark",
+        "name": "system",
         "mode": "system"
     },
     "keybinds": {
@@ -34,11 +34,12 @@
         "grouping": "auto",
         "markdown": "rendered",
         "verbosity": "high",
-        "image_preview": true,
+        "image_preview": false,
         "tps": true,
-        "permissions": "prompt"
+        "permissions": "prompt",
+        "new_location": "launch"
     },
-    "animations": true,
+    "animations": false,
     "debug": {
         "devtools": false,
         "turn_tokens": true
@@ -58,5 +59,15 @@
     },
     "prompt": {
       "image_preview": false
+    },
+    "mini": {
+      "mono": false,
+      "splash": "show",
+      "footer": "show",
+      "turn_summary": "show",
+      "shell_output": "show",
+      "thinking": "show",
+      "tools": "show",
+      "work_spinner": "block-soft-slide"
     }
 }

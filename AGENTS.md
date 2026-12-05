@@ -11,19 +11,14 @@ Samarth: final-year CS student, entering industry. I work with technical content
 
 # Context budget
 
-- Search before reading. Read ranges, not whole files. Save bulky output as an artifact and return references, not dumps.
 - Reuse evidence. Reload only when missing, stale, or invalidated.
-- Keep replies concise. Do not narrate routine tool calls.
 
 # Tools, shell, and browser
 
-- Use project manifests, lockfiles, scripts, and installed versions to select tooling. Do not default to npm.
-- Prefer dedicated read/search/edit tools. Use shell commands for missing capabilities.
+- Use project manifests, lockfiles, scripts, and installed versions to select tooling.
 - Discover unfamiliar tools, schemas, and SDK APIs from active declarations, installed types, or a runtime probe. Use version-matched docs.
-- Before UI work or browser debugging, read the relevant code. Agree on the screen, density, and interactions before a broad redesign. Load the browser skill for browser tools.
-- My shell is fish. Use Bash for agent commands; under fish, wrap Bash syntax in `bash -c '...'`. Run fish functions through fish.
-- Run checks unpiped. Necessary pipelines require `bash -c 'set -o pipefail; ...'` and a quoted summary line. Filter success is not check success.
-- Put scratch scripts in `/tmp/opencode`, not the repo. Delete them after use.
+- Before browser debugging, read the relevant code. Agree on the screen, density, and interactions before a broad redesign. Load the browser skill for browser tools.
+- Put scratch scripts in `/tmp/opencode`, not the repo.
 - Correct invalid arguments from the schema. Discover authorized alternatives for unavailable tools.
 - Retry transient failures at most twice. For exit 127, check the executable, PATH, and syntax.
 
