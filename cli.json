@@ -1,73 +1,39 @@
 {
-    "theme": {
-        "name": "system",
-        "mode": "system"
-    },
-    "keybinds": {
-        "leader": "ctrl+o",
-        "open.menu": "<leader>space",
-        "session.rename": "none",
-        "session.child.next": "right",
-        "session.child.previous": "left",
-        "session.parent": "up",
-        "session.child.first": "down"
-    },
-    "plugins": [
-        {
-            "package": "/home/samarth/dev/prod/live-token-meter",
-            "options": {
-                "charsPerToken": 4,
-                "showTotals": true
-            }
-        }
-    ],
-    "diffs": {
-        "wrap": "word",
-        "view": "unified",
-        "tree": true,
-        "single": true
-    },
-    "session": {
-        "sidebar": "auto",
-        "scrollbar": false,
-        "thinking": "hide",
-        "grouping": "auto",
-        "markdown": "rendered",
-        "verbosity": "high",
-        "image_preview": false,
-        "tps": true,
-        "permissions": "prompt",
-        "new_location": "launch"
-    },
-    "animations": false,
-    "debug": {
-        "devtools": false,
-        "turn_tokens": true
-    },
-    "attention": {
-        "notifications": true,
-        "sound": true
-    },
-    "terminal": {
-        "title": true,
-        "copy": "select"
-    },
-    "tabs": {
-        "layout": "horizontal",
-        "mode": "on",
-        "indicators": "status"
-    },
-    "prompt": {
-      "image_preview": false
-    },
-    "mini": {
-      "mono": false,
-      "splash": "show",
-      "footer": "show",
-      "turn_summary": "show",
-      "shell_output": "show",
-      "thinking": "show",
-      "tools": "show",
-      "work_spinner": "block-soft-slide"
-    }
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "theme": {
+    "name": "system",
+    "mode": "dark"
+  },
+  "keybinds": {
+    "leader": "ctrl+o",
+    "session.rename": "none",
+    "session.child.first": "<leader>down,alt+down",
+    "session.parent": "up,alt+up",
+    "agent.cycle": "ctrl+tab",
+    "agent.cycle.reverse": "ctrl+shift+tab",
+    "input.word.forward": "alt+f,ctrl+right",
+    "input.word.backward": "alt+b,ctrl+left"
+  },
+  "diffs": {
+    "wrap": "none"
+  },
+  "session": {
+    "sidebar": "auto",
+    "scrollbar": true,
+    "thinking": "show",
+    "grouping": "auto",
+    "verbosity": "medium",
+    "permissions": "prompt"
+  },
+  "animations": true,
+  "mini": {
+    "thinking": "show",
+    "tools": "show",
+    "shell_output": "show",
+    "turn_summary": "show",
+    "footer": "show",
+    "mono": false,
+    "splash": "hide",
+    "work_spinner": "block-bridge"
+  }
 }

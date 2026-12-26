@@ -151,6 +151,16 @@
             "action": "external_directory",
             "resource": "~/.config/opencode/*",
             "effect": "allow"
+        },
+        {
+            "action": "external_directory",
+            "resource": "~/obsidian/agents",
+            "effect": "allow"
+        },
+        {
+            "action": "external_directory",
+            "resource": "~/obsidian/agents/*",
+            "effect": "allow"
         }
     ],
     "mcp": {
@@ -187,5 +197,8 @@
                 "disabled": true
             }
         }
+    },
+    "experimental": {
+      "mcp_apps": true
     }
 }

@@ -34,3 +34,5 @@ I am Samarth final-year CS student, entering industry
 - Use the `git-workflow` skill before committing or pushing.
 - Never blanket-stage. Stage explicit paths or hunks.
 - Report commit IDs and uncommitted work.
+
+
