@@ -1,6 +1,7 @@
 {
     "$schema": "https://opencode.ai/config.json",
     "shell": "/usr/bin/bash",
+    "default_agent": "standard",
     // Last match wins. Inherited base policy allows everything first; these
     // global rules are appended after it, then agent rules after these.
     "permissions": [
@@ -163,6 +164,65 @@
             "effect": "allow"
         }
     ],
+    "agents": {
+        // Hide the retired built-in primary agents from the picker and subagent
+        // catalog. Keep them loadable so existing sessions on `build` or `plan`
+        // do not fail with AgentNotFoundError.
+        "build": {
+            "hidden": true
+        },
+        "plan": {
+            "hidden": true
+        },
+        // Default coding agent (renamed from build). Keeps the provider base prompt.
+        "standard": {
+            "description": "The default agent. Executes tools based on configured permissions.",
+            "mode": "primary",
+            "color": "#38bdf8"
+        },
+        // Minimal shell + read/edit/web/skill baseline, mirroring DeepSeek Harness minimal mode.
+        // Dedicated glob/grep, subagents, questions, and all MCP tools are denied; global denials still apply.
+        "minimal": {
+            "description": "Minimal shell, file read/edit, image reading, web, and skills with no MCP tools.",
+            "mode": "primary",
+            "color": "#94a3b8",
+            "system": "You are a helpful software engineer assistant.",
+            "permissions": [
+                { "action": "glob", "resource": "*", "effect": "deny" },
+                { "action": "grep", "resource": "*", "effect": "deny" },
+                { "action": "subagent", "resource": "*", "effect": "deny" },
+                { "action": "question", "resource": "*", "effect": "deny" },
+                // MCP tool actions are named <server>_<tool>; also covers MCP resource helpers.
+                { "action": "*_*", "resource": "*", "effect": "deny" }
+            ]
+        },
+        // Strict read-only analysis: no edits and no mutating shell commands.
+        "read-only": {
+            "description": "Read-only inspection and analysis. No file edits or mutating commands.",
+            "mode": "primary",
+            "color": "#34d399",
+            "system": "You are a read-only analysis agent. Inspect the codebase and report findings with file:line evidence. Never edit files or run mutating commands.",
+            "permissions": [
+                { "action": "edit", "resource": "*", "effect": "deny" },
+                { "action": "shell", "resource": "*", "effect": "deny" },
+                { "action": "shell", "resource": "git status *", "effect": "allow" },
+                { "action": "shell", "resource": "git diff *", "effect": "allow" },
+                { "action": "shell", "resource": "git log *", "effect": "allow" },
+                { "action": "subagent", "resource": "*", "effect": "deny" },
+                { "action": "subagent", "resource": "explore", "effect": "allow" }
+            ]
+        },
+        // Description, color, and system prompt come from agents/ultracode.md.
+        "ultracode": {
+            "mode": "primary"
+        },
+        "explore": {
+            "model": "opencode/hy4-flash-free#high"
+        },
+        "general": {
+            "model": "opencode/hy4-flash-free#high"
+        }
+    },
     "mcp": {
         "servers": {
             "firecrawl": {
@@ -195,6 +255,44 @@
                     "OPENCODE_BROWSER_RUNTIME": "auto-update"
                 },
                 "disabled": true
+            }
+        }
+    },
+    // Generous exact tail offsets lossy summaries; background summaries are
+    // skipped so unused precomputed summaries are not billed on metered plans.
+    // buffer is a token count, not a percentage: on windows > 500k the trigger
+    // is window - 500000 (~500k on 1M models); on windows <= 500k OpenCode
+    // ignores the buffer and falls back to the 15% default, so Claude's 432k
+    // cap and all cliff limits below keep their intended triggers.
+    "compaction": {
+        "auto": true,
+        "background": false,
+        "buffer": 500000,
+        "keep": { "tokens": 50000 }
+    },
+    // Global buffer: 500000 gives ~500k auto-compaction on 1M windows, below
+    // the 512k->1M multi-hop decay cliff. Caps below stay on the 15% fallback.
+    // Pricing cliffs take priority: keep the trigger below the surcharge.
+    "providers": {
+        "opencode-go": {
+            "models": {
+                // Pricing cliffs: window <= 500k -> AUTO triggers at 85%
+                "claude-haiku-5-5": { "limit": { "context": 117000 } },     // >100k = 5x -> ~99.5k
+                "gpt-5.6-luna": { "limit": { "context": 272000, "input": 272000 } }, // >272k = 2x -> 231.2k
+                "gpt-6-luna": { "limit": { "context": 272000, "input": 272000 } },   // >272k = 2x -> 231.2k
+                "grok-4.7": { "limit": { "context": 235000 } },             // >200k = 2x -> ~199.8k
+                "qwen3.7-plus": { "limit": { "context": 300000 } },         // >256k = 2x -> 255k
+                "minimax-m3": { "limit": { "context": 490000 } },           // >512k = 2x -> ~416.5k
+                // Windows > 1M would otherwise trigger past 500k
+                "muse-ember-1.1": { "limit": { "context": 1000000 } },     // 500k trigger
+                "subq-savant-1.4": { "limit": { "context": 1000000 } },
+                "subq-savant-1.5": { "limit": { "context": 1000000 } }
+            }
+        },
+        "opencode": {
+            "models": {
+                "muse-ember-1.0": { "limit": { "context": 200000 } },      // >200k = 3x -> 170k
+                "muse-ember-1.1": { "limit": { "context": 1000000 } }      // 500k trigger
             }
         }
     },
