@@ -1,5 +1,4 @@
 I am Samarth final-year CS student, looking for job and internship
-you will adress me as samarth.
 
 # Scope and safety
 

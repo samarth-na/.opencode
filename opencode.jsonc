@@ -180,20 +180,40 @@
             "mode": "primary",
             "color": "#38bdf8"
         },
-        // Minimal shell + read/edit/web/skill baseline, mirroring DeepSeek Harness minimal mode.
+        // Minimal shell + read/edit/web/skill baseline for focused work, not a less capable tier.
         // Dedicated glob/grep, subagents, questions, and all MCP tools are denied; global denials still apply.
         "minimal": {
-            "description": "Minimal shell, file read/edit, image reading, web, and skills with no MCP tools.",
+            "description": "Minimal shell, file read/edit, image reading, web, and skills with no MCP tools. Focused-work agent with a small, predictable tool surface — built for concentration, not as a less capable tier.",
             "mode": "primary",
             "color": "#94a3b8",
-            "system": "You are a helpful software engineer assistant.",
+            "system": "You are a helpful software engineer assistant. This minimal composition is for focused work with a small, predictable tool surface — a deliberate constraint for concentration, not a reduction in capability. Work thoroughly within the tools available.",
             "permissions": [
-                { "action": "glob", "resource": "*", "effect": "deny" },
-                { "action": "grep", "resource": "*", "effect": "deny" },
-                { "action": "subagent", "resource": "*", "effect": "deny" },
-                { "action": "question", "resource": "*", "effect": "deny" },
+                {
+                    "action": "glob",
+                    "resource": "*",
+                    "effect": "deny"
+                },
+                {
+                    "action": "grep",
+                    "resource": "*",
+                    "effect": "deny"
+                },
+                {
+                    "action": "subagent",
+                    "resource": "*",
+                    "effect": "deny"
+                },
+                {
+                    "action": "question",
+                    "resource": "*",
+                    "effect": "deny"
+                },
                 // MCP tool actions are named <server>_<tool>; also covers MCP resource helpers.
-                { "action": "*_*", "resource": "*", "effect": "deny" }
+                {
+                    "action": "*_*",
+                    "resource": "*",
+                    "effect": "deny"
+                }
             ]
         },
         // Strict read-only analysis: no edits and no mutating shell commands.
@@ -203,13 +223,41 @@
             "color": "#34d399",
             "system": "You are a read-only analysis agent. Inspect the codebase and report findings with file:line evidence. Never edit files or run mutating commands.",
             "permissions": [
-                { "action": "edit", "resource": "*", "effect": "deny" },
-                { "action": "shell", "resource": "*", "effect": "deny" },
-                { "action": "shell", "resource": "git status *", "effect": "allow" },
-                { "action": "shell", "resource": "git diff *", "effect": "allow" },
-                { "action": "shell", "resource": "git log *", "effect": "allow" },
-                { "action": "subagent", "resource": "*", "effect": "deny" },
-                { "action": "subagent", "resource": "explore", "effect": "allow" }
+                {
+                    "action": "edit",
+                    "resource": "*",
+                    "effect": "deny"
+                },
+                {
+                    "action": "shell",
+                    "resource": "*",
+                    "effect": "deny"
+                },
+                {
+                    "action": "shell",
+                    "resource": "git status *",
+                    "effect": "allow"
+                },
+                {
+                    "action": "shell",
+                    "resource": "git diff *",
+                    "effect": "allow"
+                },
+                {
+                    "action": "shell",
+                    "resource": "git log *",
+                    "effect": "allow"
+                },
+                {
+                    "action": "subagent",
+                    "resource": "*",
+                    "effect": "deny"
+                },
+                {
+                    "action": "subagent",
+                    "resource": "explore",
+                    "effect": "allow"
+                }
             ]
         },
         // Description, color, and system prompt come from agents/ultracode.md.
@@ -267,8 +315,10 @@
     "compaction": {
         "auto": true,
         "background": false,
-        "buffer": 500000,
-        "keep": { "tokens": 50000 }
+        "buffer": 800000,
+        "keep": {
+            "tokens": 80000
+        }
     },
     // Global buffer: 500000 gives ~500k auto-compaction on 1M windows, below
     // the 512k->1M multi-hop decay cliff. Caps below stay on the 15% fallback.
@@ -277,26 +327,72 @@
         "opencode-go": {
             "models": {
                 // Pricing cliffs: window <= 500k -> AUTO triggers at 85%
-                "claude-haiku-5-5": { "limit": { "context": 117000 } },     // >100k = 5x -> ~99.5k
-                "gpt-5.6-luna": { "limit": { "context": 272000, "input": 272000 } }, // >272k = 2x -> 231.2k
-                "gpt-6-luna": { "limit": { "context": 272000, "input": 272000 } },   // >272k = 2x -> 231.2k
-                "grok-4.7": { "limit": { "context": 235000 } },             // >200k = 2x -> ~199.8k
-                "qwen3.7-plus": { "limit": { "context": 300000 } },         // >256k = 2x -> 255k
-                "minimax-m3": { "limit": { "context": 490000 } },           // >512k = 2x -> ~416.5k
+                "claude-haiku-5-5": {
+                    "limit": {
+                        "context": 117000
+                    }
+                }, // >100k = 5x -> ~99.5k
+                "gpt-5.6-luna": {
+                    "limit": {
+                        "context": 272000,
+                        "input": 272000
+                    }
+                }, // >272k = 2x -> 231.2k
+                "gpt-6-luna": {
+                    "limit": {
+                        "context": 272000,
+                        "input": 272000
+                    }
+                }, // >272k = 2x -> 231.2k
+                "grok-4.7": {
+                    "limit": {
+                        "context": 235000
+                    }
+                }, // >200k = 2x -> ~199.8k
+                "qwen3.7-plus": {
+                    "limit": {
+                        "context": 300000
+                    }
+                }, // >256k = 2x -> 255k
+                "minimax-m3": {
+                    "limit": {
+                        "context": 490000
+                    }
+                }, // >512k = 2x -> ~416.5k
                 // Windows > 1M would otherwise trigger past 500k
-                "muse-ember-1.1": { "limit": { "context": 1000000 } },     // 500k trigger
-                "subq-savant-1.4": { "limit": { "context": 1000000 } },
-                "subq-savant-1.5": { "limit": { "context": 1000000 } }
+                "muse-ember-1.1": {
+                    "limit": {
+                        "context": 1000000
+                    }
+                }, // 500k trigger
+                "subq-savant-1.4": {
+                    "limit": {
+                        "context": 1000000
+                    }
+                },
+                "subq-savant-1.5": {
+                    "limit": {
+                        "context": 1000000
+                    }
+                }
             }
         },
         "opencode": {
             "models": {
-                "muse-ember-1.0": { "limit": { "context": 200000 } },      // >200k = 3x -> 170k
-                "muse-ember-1.1": { "limit": { "context": 1000000 } }      // 500k trigger
+                "muse-ember-1.0": {
+                    "limit": {
+                        "context": 200000
+                    }
+                }, // >200k = 3x -> 170k
+                "muse-ember-1.1": {
+                    "limit": {
+                        "context": 1000000
+                    }
+                } // 500k trigger
             }
         }
     },
     "experimental": {
-      "mcp_apps": true
+        "mcp_apps": true
     }
 }
